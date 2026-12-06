@@ -13,7 +13,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <CatalogProvider products={cat.products.filter((p) => p.published)}>
       <Intro />
-      {!cat.pricesConfirmed && <div className="demo">Versão de demonstração: preços, tamanhos e prazos são exemplos até o ateliê confirmar.</div>}
       <SiteHeader />
       <main>{children}</main>
       <SiteFooter />

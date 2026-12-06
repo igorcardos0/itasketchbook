@@ -8,9 +8,10 @@ import { useCart } from "@/lib/cart";
 export function SiteHeader() {
   const count = useCart().reduce((n, i) => n + i.qty, 0);
   const path = usePathname();
-  if (path === "/v3") return <SideMenu count={count} />;
+  if (path === "/v3") return <SideMenu count={count} side />;
   return (
-    <header className="top">
+    <>
+    <header className="top deskonly">
       <div className="wrap bar">
         <Link href="/" className="brand">
           <Image src="/img/selo.svg" alt="" width={64} height={64} />
@@ -26,6 +27,8 @@ export function SiteHeader() {
         </Link>
       </div>
     </header>
+    <SideMenu count={count} />
+    </>
   );
 }
 
@@ -49,16 +52,16 @@ export function SiteFooter() {
 }
 
 /* Menu lateral (versão 3 da página inicial). No celular vira uma barra fina com gaveta. */
-function SideMenu({ count }: { count: number }) {
+function SideMenu({ count, side = false }: { count: number; side?: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
     <>
       <div className="sidebar-top">
-        <Link href="/" className="brand" onClick={close}><Image src="/img/selo-creme.svg" alt="" width={44} height={44} />Itá Sketchbook</Link>
+        <Link href="/" className="brand" onClick={close}><Image src="/img/selo-creme.svg" alt="" width={48} height={48} />Itá Sketchbook</Link>
         <button className="burger" aria-expanded={open} aria-label="Abrir menu" onClick={() => setOpen((o) => !o)}><i /><i /><i /></button>
       </div>
-      <aside className={open ? "sidemenu open" : "sidemenu"} aria-label="Menu">
+      <aside className={`sidemenu ${side ? "side" : "mobonly"}${open ? " open" : ""}`} aria-label="Menu">
         <Link href="/" className="sbrand" onClick={close}>
           <Image src="/img/selo-creme.svg" alt="" width={150} height={150} priority />
           <span>Itá Sketchbook</span>

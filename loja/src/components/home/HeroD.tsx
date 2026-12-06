@@ -19,7 +19,7 @@ export function HeroD({ products }: { products: Product[] }) {
   const p = list[i];
   if (!p) return null;
   return (
-    <section className="wrap heroD">
+    <section id="inicio" className="wrap heroD">
       <HeroText />
       <div className="stage" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
         <Image className="stageseal" src="/img/selo.svg" alt="" width={420} height={420} aria-hidden="true" />

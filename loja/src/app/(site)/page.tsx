@@ -9,8 +9,8 @@ export default async function Home() {
   return (
     <>
       <HeroC products={products} />
-      <Insta variant="c" />
-      <About variant="c" />
+      <Insta variant="c" id="instagram" />
+      <About variant="c" id="sobre" />
     </>
   );
 }

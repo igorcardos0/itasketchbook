@@ -8,8 +8,8 @@ export default async function HomeV2() {
   return (
     <>
       <HeroD products={products} />
-      <Insta variant="b" />
-      <About variant="a" />
+      <Insta variant="b" id="instagram" />
+      <About variant="a" id="sobre" />
     </>
   );
 }
