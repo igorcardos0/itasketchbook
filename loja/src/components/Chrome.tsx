@@ -8,7 +8,7 @@ import { useCart } from "@/lib/cart";
 export function SiteHeader() {
   const count = useCart().reduce((n, i) => n + i.qty, 0);
   const path = usePathname();
-  if (path === "/v3") return <SideMenu count={count} side />;
+  if (path === "/v3") return <SideMenu count={count} side base="/v3" />;
   return (
     <>
     <header className="top deskonly">
@@ -27,7 +27,7 @@ export function SiteHeader() {
         </Link>
       </div>
     </header>
-    <SideMenu count={count} />
+    <SideMenu count={count} base={path === "/v2" ? "/v2" : "/"} />
     </>
   );
 }
@@ -52,27 +52,27 @@ export function SiteFooter() {
 }
 
 /* Menu lateral (versão 3 da página inicial). No celular vira uma barra fina com gaveta. */
-function SideMenu({ count, side = false }: { count: number; side?: boolean }) {
+function SideMenu({ count, side = false, base = "/" }: { count: number; side?: boolean; base?: string }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
     <>
       <div className={open ? "sidebar-top open" : "sidebar-top"}>
         <span aria-hidden="true" />
-        <Link href="/" className="brand" aria-label="Itá Sketchbook" onClick={close}><Image src="/img/selo-creme.svg" alt="Itá Sketchbook" width={56} height={56} /><span className="bname">Itá Sketchbook</span></Link>
+        <Link href={base} className="brand" aria-label="Itá Sketchbook" onClick={close}><Image src="/img/selo-creme.svg" alt="Itá Sketchbook" width={56} height={56} /><span className="bname">Itá Sketchbook</span></Link>
         <button className="burger" aria-expanded={open} aria-label="Abrir menu" onClick={() => setOpen((o) => !o)}><i /><i /><i /></button>
       </div>
       <aside className={`sidemenu ${side ? "side" : "mobonly"}${open ? " open" : ""}`} aria-label="Menu">
-        <Link href="/" className="sbrand" onClick={close}>
+        <Link href={base} className="sbrand" onClick={close}>
           <Image src="/img/selo-creme.svg" alt="" width={150} height={150} priority />
           <span>Itá Sketchbook</span>
           <small>Feito à mão, ponto a ponto</small>
         </Link>
         <nav>
-          <Link href="/#inicio" onClick={close}>Início</Link>
+          <a href={`${base}#inicio`} onClick={close}>Início</a>
           <Link href="/loja" onClick={close}>Catálogo</Link>
-          <Link href="/#instagram" onClick={close}>Instagram</Link>
-          <Link href="/#sobre" onClick={close}>Sobre o ateliê</Link>
+          <a href={`${base}#instagram`} onClick={close}>Instagram</a>
+          <a href={`${base}#sobre`} onClick={close}>Sobre o ateliê</a>
           <Link href="/encomenda" onClick={close}>Sob medida</Link>
         </nav>
         <div className="sfoot">
