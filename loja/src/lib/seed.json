@@ -1,0 +1,382 @@
+{
+  "pricesConfirmed": false,
+  "products": [
+    {
+      "slug": "sketchbook-aquarela",
+      "name": "Sketchbook para aquarela",
+      "tag": "Para aquarela",
+      "short": "Capa dura revestida, papel 200g, costura manual, elástico e cantoneiras metálicas.",
+      "description": "Feito folha por folha, com acabamento pensado para você. Capa dura revestida, papel 200g, costura manual, elástico e cantoneiras metálicas para durar uma vida. Um refúgio criativo, ou um presente feito com afeto.",
+      "base": 999.99,
+      "image": "/img/caderno-floral.jpg",
+      "published": true,
+      "groups": [
+        {
+          "id": "tamanho",
+          "label": "Tamanho",
+          "choices": [
+            {
+              "id": "a6",
+              "label": "A6",
+              "add": 0,
+              "hint": "10,5 × 14,8 cm"
+            },
+            {
+              "id": "a5",
+              "label": "A5",
+              "add": 0,
+              "hint": "14,8 × 21 cm"
+            }
+          ]
+        },
+        {
+          "id": "papel",
+          "label": "Papel",
+          "help": "O papel de 300g da Baohong ainda está em teste no ateliê.",
+          "choices": [
+            {
+              "id": "200g",
+              "label": "Aquarela 200g",
+              "add": 0,
+              "hint": "Padrão"
+            },
+            {
+              "id": "300g",
+              "label": "Baohong 300g",
+              "add": 0,
+              "hint": "Mais encorpado"
+            }
+          ]
+        },
+        {
+          "id": "capa",
+          "label": "Capa",
+          "choices": [
+            {
+              "id": "floral-azul",
+              "label": "Floral azul e rosa",
+              "add": 0,
+              "hint": "Tecido",
+              "image": "/img/caderno-floral.jpg"
+            },
+            {
+              "id": "floral-rosa",
+              "label": "Floral rosé",
+              "add": 0,
+              "hint": "Tecido",
+              "image": "/img/costura-rosa.jpg"
+            },
+            {
+              "id": "marinho",
+              "label": "Azul-marinho liso",
+              "add": 0,
+              "hint": "Capa revestida",
+              "color": "#1d2c6a"
+            },
+            {
+              "id": "verde",
+              "label": "Verde liso",
+              "add": 0,
+              "hint": "Capa revestida",
+              "color": "#1a5a50"
+            }
+          ]
+        },
+        {
+          "id": "acabamento",
+          "label": "Acabamento",
+          "choices": [
+            {
+              "id": "completo",
+              "label": "Elástico + cantoneiras",
+              "add": 0,
+              "hint": "Metálicas"
+            },
+            {
+              "id": "elastico",
+              "label": "Só elástico",
+              "add": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sketchbook-sustentavel",
+      "name": "Sketchbook sustentável",
+      "tag": "Sustentável",
+      "short": "Costurado à mão com materiais sustentáveis, numa linha mais acessível.",
+      "description": "Sketchbook artesanal de baixo custo, costurado à mão com materiais sustentáveis. Tecido florido na capa e fita de cetim como marcador de página.",
+      "base": 999.99,
+      "image": "/img/costura-rosa.jpg",
+      "published": true,
+      "groups": [
+        {
+          "id": "tamanho",
+          "label": "Tamanho",
+          "choices": [
+            {
+              "id": "a6",
+              "label": "A6",
+              "add": 0,
+              "hint": "10,5 × 14,8 cm"
+            },
+            {
+              "id": "a5",
+              "label": "A5",
+              "add": 0,
+              "hint": "14,8 × 21 cm"
+            }
+          ]
+        },
+        {
+          "id": "capa",
+          "label": "Tecido da capa",
+          "choices": [
+            {
+              "id": "floral-azul",
+              "label": "Floral azul e rosa",
+              "add": 0,
+              "hint": "Tecido",
+              "image": "/img/caderno-floral.jpg"
+            },
+            {
+              "id": "floral-rosa",
+              "label": "Floral rosé",
+              "add": 0,
+              "hint": "Tecido",
+              "image": "/img/costura-rosa.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "caderno-de-bolso",
+      "name": "Caderno de bolso",
+      "tag": "Novidade",
+      "short": "Pequeno o bastante para ir no bolso, firme o bastante para o campo.",
+      "description": "Caderno de bolso em formato A6, capa dura revestida, costura manual e elástico. Feito para os croquis rápidos de rua, daqueles que cabem na jaqueta e voltam cheios.",
+      "base": 999.99,
+      "image": "/img/demo-bolso.jpg",
+      "published": true,
+      "groups": [
+        {
+          "id": "capa",
+          "label": "Capa",
+          "choices": [
+            {
+              "id": "marinho",
+              "label": "Azul-marinho liso",
+              "add": 0,
+              "hint": "Capa revestida",
+              "color": "#1d2c6a"
+            },
+            {
+              "id": "verde",
+              "label": "Verde liso",
+              "add": 0,
+              "hint": "Capa revestida",
+              "color": "#1a5a50"
+            }
+          ]
+        },
+        {
+          "id": "miolo",
+          "label": "Miolo",
+          "choices": [
+            {
+              "id": "liso",
+              "label": "Liso",
+              "add": 0
+            },
+            {
+              "id": "pontilhado",
+              "label": "Pontilhado",
+              "add": 0
+            },
+            {
+              "id": "quadriculado",
+              "label": "Quadriculado",
+              "add": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sketchbook-paisagem",
+      "name": "Sketchbook paisagem",
+      "tag": "Para aquarela",
+      "short": "Formato paisagem A5, ideal para vistas, rios e horizontes.",
+      "description": "Sketchbook em formato paisagem, com papel para aquarela, capa dura revestida, elástico e cantoneiras. Pensado para os urban sketchers que desenham a cidade inteira numa página.",
+      "base": 999.99,
+      "image": "/img/demo-paisagem.jpg",
+      "published": true,
+      "groups": [
+        {
+          "id": "papel",
+          "label": "Papel",
+          "choices": [
+            {
+              "id": "200g",
+              "label": "Aquarela 200g",
+              "add": 0,
+              "hint": "Padrão"
+            },
+            {
+              "id": "300g",
+              "label": "Baohong 300g",
+              "add": 0,
+              "hint": "Mais encorpado"
+            }
+          ]
+        },
+        {
+          "id": "capa",
+          "label": "Capa",
+          "choices": [
+            {
+              "id": "marinho",
+              "label": "Azul-marinho liso",
+              "add": 0,
+              "hint": "Capa revestida",
+              "color": "#1d2c6a"
+            },
+            {
+              "id": "verde",
+              "label": "Verde liso",
+              "add": 0,
+              "hint": "Capa revestida",
+              "color": "#1a5a50"
+            }
+          ]
+        },
+        {
+          "id": "fecho",
+          "label": "Fechamento",
+          "choices": [
+            {
+              "id": "elastico",
+              "label": "Elástico",
+              "add": 0
+            },
+            {
+              "id": "elastico-cantoneira",
+              "label": "Elástico + cantoneiras",
+              "add": 0,
+              "hint": "Metálicas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kit-presente-natal",
+      "name": "Kit presente de Natal",
+      "tag": "Presente",
+      "short": "Caderno artesanal e estojo de tecido combinando, prontos para presentear.",
+      "description": "Um caderno costurado à mão e um estojo de tecido na mesma estampa. Um presente feito com afeto para quem desenha, pronto para embrulhar.",
+      "base": 999.99,
+      "image": "/img/demo-kit.jpg",
+      "published": true,
+      "groups": [
+        {
+          "id": "tecido",
+          "label": "Tecido",
+          "choices": [
+            {
+              "id": "floral-azul",
+              "label": "Floral azul e rosa",
+              "add": 0,
+              "image": "/img/caderno-floral.jpg"
+            },
+            {
+              "id": "floral-rosa",
+              "label": "Floral rosé",
+              "add": 0,
+              "image": "/img/costura-rosa.jpg"
+            },
+            {
+              "id": "mostarda",
+              "label": "Mostarda de bolinhas",
+              "add": 0,
+              "color": "#cc9f35"
+            }
+          ]
+        },
+        {
+          "id": "embalagem",
+          "label": "Embalagem",
+          "choices": [
+            {
+              "id": "simples",
+              "label": "Embalagem simples",
+              "add": 0
+            },
+            {
+              "id": "presente",
+              "label": "Embalagem para presente",
+              "add": 0,
+              "hint": "Com cartão"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "estojo-de-tecido",
+      "name": "Estojo de tecido",
+      "tag": "Acessório",
+      "short": "Estojo costurado à mão com zíper, para lápis, pincéis e aquarelas.",
+      "description": "Estojo de tecido costurado à mão, com zíper, para guardar lápis, pincéis e o que mais couber na sua mochila de desenho. Feito com sobras do ateliê, cada um sai um pouco diferente.",
+      "base": 999.99,
+      "image": "/img/demo-estojo.jpg",
+      "published": true,
+      "groups": [
+        {
+          "id": "tecido",
+          "label": "Tecido",
+          "choices": [
+            {
+              "id": "floral-azul",
+              "label": "Floral azul e rosa",
+              "add": 0,
+              "image": "/img/caderno-floral.jpg"
+            },
+            {
+              "id": "floral-rosa",
+              "label": "Floral rosé",
+              "add": 0,
+              "image": "/img/costura-rosa.jpg"
+            },
+            {
+              "id": "mostarda",
+              "label": "Mostarda de bolinhas",
+              "add": 0,
+              "color": "#cc9f35"
+            }
+          ]
+        },
+        {
+          "id": "tamanho",
+          "label": "Tamanho",
+          "choices": [
+            {
+              "id": "p",
+              "label": "Pequeno",
+              "add": 0,
+              "hint": "Lápis"
+            },
+            {
+              "id": "g",
+              "label": "Grande",
+              "add": 0,
+              "hint": "Lápis e pincéis"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

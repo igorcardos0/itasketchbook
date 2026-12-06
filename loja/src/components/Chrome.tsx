@@ -33,6 +33,12 @@ export function SiteFooter() {
         <p className="serif" style={{ fontSize: "1.3rem", opacity: 1 }}>Feito à mão, ponto a ponto.</p>
         <p>Por Lázaro Cardoso &amp; Monalisa Lima · Salto, SP</p>
         <p><a href="https://www.instagram.com/itasketchbook/" target="_blank" rel="noreferrer">@itasketchbook</a></p>
+        <p className="dev">
+          <a href="https://bummi-site.vercel.app" target="_blank" rel="noreferrer">
+            <Image src="/img/bummi.svg" alt="" width={84} height={29} unoptimized />
+            <span>Desenvolvido por <b>bummibrasil</b></span>
+          </a>
+        </p>
       </div>
     </footer>
   );
