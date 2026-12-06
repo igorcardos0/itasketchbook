@@ -6,7 +6,7 @@ export function LoginForm() {
   const [state, action, pending] = useActionState<Result, FormData>(login, null);
   return (
     <form action={action} className="form">
-      <label>E-mail<input name="email" type="email" required autoComplete="username" autoFocus /></label>
+      <label>Usuário<input name="email" type="text" required autoComplete="username" autoCapitalize="none" autoFocus /></label>
       <label>Senha<input name="senha" type="password" required autoComplete="current-password" /></label>
       {state?.erro && <p className="err" role="alert">{state.erro}</p>}
       <button className="btn block" disabled={pending}>{pending ? "Entrando…" : "Entrar"}</button>
