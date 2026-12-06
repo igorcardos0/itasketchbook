@@ -45,3 +45,5 @@ next-env.d.ts
 # dados do painel (rodando no computador)
 /data/
 /public/uploads/
+
+.vercel

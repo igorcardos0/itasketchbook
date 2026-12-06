@@ -532,3 +532,5 @@ body:has(.sidemenu.side) .wm { right: 4.5rem; }
 
 /* selo grande e apagado no fundo do topo da home */
 .bigseal { position: absolute; left: 50%; top: 46%; width: min(46rem, 120vw); height: auto; translate: -50% -50%; opacity: .07; animation: spin 120s linear infinite; pointer-events: none; z-index: 0; }
+
+.login .hint { margin-top: 1rem; font-size: .9rem; text-align: center; opacity: .85; padding: .6rem .8rem; border: 1px dashed rgba(253,242,220,.5); border-radius: 8px; }
