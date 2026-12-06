@@ -369,7 +369,7 @@ html.seen .intro { display: none; }
 .insta .head .btn { margin-top: 1.6rem; }
 .insta .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .post { position: relative; display: block; padding: .45rem .45rem 1.6rem; background: #fffaf0; box-shadow: 0 10px 26px rgba(0,19,54,.16); transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .3s; text-decoration: none; }
-.post img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+.post img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
 .post span { position: absolute; left: 0; right: 0; bottom: .35rem; text-align: center; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--mat); }
 .post:hover { transform: rotate(0) translateY(-6px) scale(1.04); box-shadow: 0 20px 40px rgba(0,19,54,.25); z-index: 2; }
 @media (max-width: 900px) { .insta .inner { grid-template-columns: 1fr; } .insta .posts { grid-template-columns: repeat(3, 1fr); gap: .6rem; } }
@@ -491,3 +491,21 @@ body:has(.sidemenu) .home-sec, body:has(.sidemenu) .heroE { scroll-snap-align: s
 .btn.cream:hover { background: #fff; }
 body:has(.sidemenu) .vswitch { left: 17rem; }
 @media (max-width: 900px) { body:has(.sidemenu) .vswitch { left: 1rem; } }
+
+/* ajustes de celular */
+@media (max-width: 600px) {
+  .cta { flex-direction: column; align-items: stretch; width: 100%; }
+  .cta .btn { width: 100%; }
+  .htext.center .cta { max-width: 22rem; margin-inline: auto; }
+  .home-sec { min-height: 0; padding: 3rem 0; }
+  .insta .posts { gap: .5rem; }
+  .post { padding: .3rem .3rem 1.1rem; }
+  .post span { font-size: .6rem; letter-spacing: .05em; bottom: .25rem; }
+  .insta.b .posts { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .facts li { font-size: .9rem; }
+  .vswitch { left: 4rem !important; bottom: .7rem; padding: .25rem .35rem; }
+  .vswitch small { display: none; }
+  .dotnav { display: none; }
+  .wm { display: none; }
+}
+@media (max-width: 900px) { .insta .head { text-align: center; } .insta .head .sub { margin-inline: auto; } }

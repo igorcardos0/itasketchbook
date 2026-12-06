@@ -65,11 +65,11 @@ function SideMenu({ count }: { count: number }) {
           <small>Feito à mão, ponto a ponto</small>
         </Link>
         <nav>
-          <Link href="/#inicio" onClick={close}><b>01</b>Início</Link>
-          <Link href="/loja" onClick={close}><b>02</b>Catálogo</Link>
-          <Link href="/#instagram" onClick={close}><b>03</b>Instagram</Link>
-          <Link href="/#sobre" onClick={close}><b>04</b>Sobre o ateliê</Link>
-          <Link href="/encomenda" onClick={close}><b>05</b>Sob medida</Link>
+          <Link href="/#inicio" onClick={close}>Início</Link>
+          <Link href="/loja" onClick={close}>Catálogo</Link>
+          <Link href="/#instagram" onClick={close}>Instagram</Link>
+          <Link href="/#sobre" onClick={close}>Sobre o ateliê</Link>
+          <Link href="/encomenda" onClick={close}>Sob medida</Link>
         </nav>
         <div className="sfoot">
           <Link href="/loja" className="btn cream" onClick={close}>Ver catálogo</Link>
