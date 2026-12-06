@@ -502,6 +502,7 @@ body:has(.sidemenu) .vswitch { left: 17rem; }
   .post { padding: .3rem .3rem 1.1rem; }
   .post span { font-size: .6rem; letter-spacing: .05em; bottom: .25rem; }
   .insta.b .posts { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .facts { justify-content: center; }
   .facts li { font-size: .9rem; }
   .vswitch { left: 4rem !important; bottom: .7rem; padding: .25rem .35rem; }
   .vswitch small { display: none; }
