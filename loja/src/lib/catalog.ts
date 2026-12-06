@@ -5,12 +5,15 @@
 
 import seed from "./seed.json";
 
+export const CATEGORIES = ["Cadernos", "Presentes", "Acessórios"];
+
 export type Choice = { id: string; label: string; hint?: string; add: number; image?: string; color?: string };
 export type OptionGroup = { id: string; label: string; help?: string; choices: Choice[] };
 export type Product = {
   slug: string;
   name: string;
   tag: string;
+  category?: string;
   short: string;
   description: string;
   base: number;

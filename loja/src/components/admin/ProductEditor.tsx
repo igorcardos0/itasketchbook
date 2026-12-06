@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { saveProduct, type Result } from "@/app/(admin)/admin/actions";
-import type { Choice, OptionGroup, Product } from "@/lib/catalog";
+import { CATEGORIES, type Choice, type OptionGroup, type Product } from "@/lib/catalog";
 
 type DraftChoice = Omit<Choice, "add"> & { add: string };
 type DraftGroup = Omit<OptionGroup, "choices"> & { choices: DraftChoice[] };
@@ -15,6 +15,7 @@ export function ProductEditor({ product }: { product?: Product }) {
   const [state, action, pending] = useActionState<Result, FormData>(saveProduct, null);
   const [name, setName] = useState(product?.name ?? "");
   const [tag, setTag] = useState(product?.tag ?? "");
+  const [category, setCategory] = useState(product?.category ?? "Cadernos");
   const [short, setShort] = useState(product?.short ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
   const [base, setBase] = useState(product ? String(product.base).replace(".", ",") : "");
@@ -27,7 +28,7 @@ export function ProductEditor({ product }: { product?: Product }) {
   const setChoice = (i: number, j: number, patch: Partial<DraftChoice>) =>
     setGroups((gs) => gs.map((g, k) => (k === i ? { ...g, choices: g.choices.map((c, m) => (m === j ? { ...c, ...patch } : c)) } : g)));
 
-  const payload = JSON.stringify({ name, tag, short, description, base, published, groups });
+  const payload = JSON.stringify({ name, tag, category, short, description, base, published, groups });
 
   return (
     <form action={action} className="form editor">
@@ -41,6 +42,7 @@ export function ProductEditor({ product }: { product?: Product }) {
           <label>Preço base (R$)<input value={base} onChange={(e) => setBase(e.target.value)} required inputMode="decimal" placeholder="0,00" /></label>
           <label>Etiqueta <small>(aparece acima do nome)</small><input value={tag} onChange={(e) => setTag(e.target.value)} maxLength={30} placeholder="Ex.: Para aquarela" /></label>
         </div>
+        <label>Categoria<select value={category} onChange={(e) => setCategory(e.target.value)}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
         <label>Frase curta <small>(aparece no cartão da loja)</small><input value={short} onChange={(e) => setShort(e.target.value)} maxLength={160} /></label>
         <label>Descrição<textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={800} /></label>
         <label>Foto principal {product && <small>(deixe vazio para manter a atual)</small>}

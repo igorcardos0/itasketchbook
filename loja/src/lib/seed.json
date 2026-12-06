@@ -99,7 +99,8 @@
             }
           ]
         }
-      ]
+      ],
+      "category": "Cadernos"
     },
     {
       "slug": "sketchbook-sustentavel",
@@ -149,7 +150,8 @@
             }
           ]
         }
-      ]
+      ],
+      "category": "Cadernos"
     },
     {
       "slug": "caderno-de-bolso",
@@ -202,7 +204,8 @@
             }
           ]
         }
-      ]
+      ],
+      "category": "Cadernos"
     },
     {
       "slug": "sketchbook-paisagem",
@@ -269,7 +272,8 @@
             }
           ]
         }
-      ]
+      ],
+      "category": "Cadernos"
     },
     {
       "slug": "kit-presente-natal",
@@ -322,7 +326,8 @@
             }
           ]
         }
-      ]
+      ],
+      "category": "Presentes"
     },
     {
       "slug": "estojo-de-tecido",
@@ -376,7 +381,8 @@
             }
           ]
         }
-      ]
+      ],
+      "category": "Acessórios"
     }
   ]
 }

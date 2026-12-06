@@ -1,4 +1,4 @@
-import type { Choice, OptionGroup, Product } from "./catalog";
+import { CATEGORIES, type Choice, type OptionGroup, type Product } from "./catalog";
 
 export const slugify = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
@@ -63,6 +63,7 @@ export function cleanProduct(raw: unknown, image: string): { product: Product } 
       slug: "",
       name,
       tag: txt(r.tag, 30) || "Caderno",
+      category: CATEGORIES.includes(txt(r.category, 20)) ? txt(r.category, 20) : "Cadernos",
       short: txt(r.short, 160),
       description: txt(r.description, 800),
       base,

@@ -13,10 +13,10 @@ export function SiteHeader() {
           Itá Sketchbook
         </Link>
         <nav className="main">
-          <Link href="/loja">Cadernos</Link>
           <Link href="/#processo">Processo</Link>
-          <Link href="/encomenda">Encomenda sob medida</Link>
+          <Link href="/encomenda">Sob medida</Link>
         </nav>
+        <Link href="/loja" className="navcat">Catálogo</Link>
         <Link href="/carrinho" className="cartlink" aria-label={`Carrinho, ${count} itens`}>
           Carrinho {count > 0 && <b>{count}</b>}
         </Link>
