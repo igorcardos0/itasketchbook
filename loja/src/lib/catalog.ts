@@ -1,6 +1,7 @@
 /* Catálogo da Itá Sketchbook.
    ⚠ PREÇOS, TAMANHOS E CORES SÃO EXEMPLOS. Só o que está nos posts do Instagram é fato
    (capa dura revestida, papel 200g, costura manual, elástico, cantoneiras, papel Baohong 300g em teste).
+   Enquanto não houver preço real, TODOS os valores ficam em R$ 999,99 (base 999.99 e nenhum adicional).
    Quando o Lázaro confirmar, ajuste os valores aqui e troque PRICES_CONFIRMED para true. */
 export const PRICES_CONFIRMED = false;
 
@@ -26,7 +27,7 @@ const COVERS: Choice[] = [
 
 const SIZES: Choice[] = [
   { id: "a6", label: "A6", hint: "10,5 × 14,8 cm", add: 0 },
-  { id: "a5", label: "A5", hint: "14,8 × 21 cm", add: 35 },
+  { id: "a5", label: "A5", hint: "14,8 × 21 cm", add: 0 },
 ];
 
 export const PRODUCTS: Product[] = [
@@ -37,7 +38,7 @@ export const PRODUCTS: Product[] = [
     short: "Capa dura revestida, papel 200g, costura manual, elástico e cantoneiras metálicas.",
     description:
       "Feito folha por folha, com acabamento pensado para você. Capa dura revestida, papel 200g, costura manual, elástico e cantoneiras metálicas para durar uma vida. Um refúgio criativo, ou um presente feito com afeto.",
-    base: 120,
+    base: 999.99,
     image: "/img/caderno-floral.jpg",
     groups: [
       { id: "tamanho", label: "Tamanho", choices: SIZES },
@@ -47,7 +48,7 @@ export const PRODUCTS: Product[] = [
         help: "O papel de 300g da Baohong ainda está em teste no ateliê.",
         choices: [
           { id: "200g", label: "Aquarela 200g", hint: "Padrão", add: 0 },
-          { id: "300g", label: "Baohong 300g", hint: "Mais encorpado", add: 40 },
+          { id: "300g", label: "Baohong 300g", hint: "Mais encorpado", add: 0 },
         ],
       },
       { id: "capa", label: "Capa", choices: COVERS },
@@ -56,7 +57,7 @@ export const PRODUCTS: Product[] = [
         label: "Acabamento",
         choices: [
           { id: "completo", label: "Elástico + cantoneiras", hint: "Metálicas", add: 0 },
-          { id: "elastico", label: "Só elástico", add: -10 },
+          { id: "elastico", label: "Só elástico", add: 0 },
         ],
       },
     ],
@@ -68,7 +69,7 @@ export const PRODUCTS: Product[] = [
     short: "Costurado à mão com materiais sustentáveis, numa linha mais acessível.",
     description:
       "Sketchbook artesanal de baixo custo, costurado à mão com materiais sustentáveis. Tecido florido na capa e fita de cetim como marcador de página.",
-    base: 65,
+    base: 999.99,
     image: "/img/costura-rosa.jpg",
     groups: [
       { id: "tamanho", label: "Tamanho", choices: SIZES },
