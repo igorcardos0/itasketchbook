@@ -1,13 +1,15 @@
-import { HeroB } from "@/components/home/HeroB";
+import { HeroD } from "@/components/home/HeroD";
 import { Insta } from "@/components/home/Insta";
 import { About } from "@/components/home/About";
+import { getCatalog } from "@/lib/store";
 
-export default function HomeV2() {
+export default async function HomeV2() {
+  const products = (await getCatalog()).products.filter((p) => p.published);
   return (
     <>
-      <HeroB />
+      <HeroD products={products} />
       <Insta variant="b" />
-      <About variant="b" />
+      <About variant="a" />
     </>
   );
 }

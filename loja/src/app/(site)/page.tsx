@@ -1,18 +1,16 @@
-import { HeroText } from "@/components/home/HeroText";
-import { HeroArt } from "@/components/HeroArt";
+import { HeroC } from "@/components/home/HeroC";
 import { Insta } from "@/components/home/Insta";
 import { About } from "@/components/home/About";
+import { getCatalog } from "@/lib/store";
 
-/* Versão 1: texto à esquerda, fotos dos cadernos e selo à direita. */
-export default function Home() {
+/* Versão 1 (escolhida): título centralizado e os produtos em leque. */
+export default async function Home() {
+  const products = (await getCatalog()).products.filter((p) => p.published);
   return (
     <>
-      <section className="wrap hero">
-        <HeroText />
-        <HeroArt />
-      </section>
-      <Insta variant="a" />
-      <About variant="a" />
+      <HeroC products={products} />
+      <Insta variant="c" />
+      <About variant="c" />
     </>
   );
 }
