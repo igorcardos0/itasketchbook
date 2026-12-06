@@ -425,7 +425,6 @@ html.seen .intro { display: none; }
 .sidemenu.mobonly { display: none; }
 body:has(.sidemenu.side) main, body:has(.sidemenu.side) footer.foot, body:has(.sidemenu.side) .demo { margin-left: 16rem; }
 body:has(.sidemenu.side) .wm { right: 4.5rem; }
-body:has(.sidemenu.side) .home-sec, body:has(.sidemenu.side) .heroE { }
 
 .dotnav { position: fixed; right: 1.4rem; top: 50%; translate: 0 -50%; z-index: 25; display: flex; flex-direction: column; gap: 1.1rem; align-items: flex-end; }
 .dotnav a { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
@@ -520,8 +519,6 @@ body:has(.sidemenu.side) .home-sec, body:has(.sidemenu.side) .heroE { }
 .scart.on { background: rgba(253,242,220,.15); }
 .mcart { position: relative; color: var(--paper); text-decoration: none; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; justify-self: start; }
 .mcart b { position: absolute; top: .1rem; right: -.1rem; min-width: 1.2rem; height: 1.2rem; padding: 0 .25rem; display: grid; place-items: center; border-radius: 999px; background: var(--thread); color: #fff; font-size: .72rem; }
-html:has(.heroE) { scroll-snap-type: y proximity; }
-@media (max-width: 900px) { html:has(.heroE) { scroll-snap-type: none; } }
 @media (max-width: 600px) {
   .rel { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
   .rc .n { font-size: .9rem; } .rc .p { font-size: .72rem; }
@@ -532,3 +529,6 @@ html:has(.heroE) { scroll-snap-type: y proximity; }
 .pdp .gallery .main { position: relative; }
 .capachip { position: absolute; right: 1.1rem; bottom: .55rem; display: flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 700; background: var(--paper); padding: .2rem .7rem .2rem .3rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,19,54,.2); }
 .capachip i { width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,19,54,.3); }
+
+/* selo grande e apagado no fundo do topo da home */
+.bigseal { position: absolute; left: 50%; top: 46%; width: min(46rem, 120vw); height: auto; translate: -50% -50%; opacity: .07; animation: spin 120s linear infinite; pointer-events: none; z-index: 0; }
