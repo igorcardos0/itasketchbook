@@ -57,9 +57,9 @@ function SideMenu({ count, side = false }: { count: number; side?: boolean }) {
   const close = () => setOpen(false);
   return (
     <>
-      <div className="sidebar-top">
+      <div className={open ? "sidebar-top open" : "sidebar-top"}>
         <span aria-hidden="true" />
-        <Link href="/" className="brand" aria-label="Itá Sketchbook" onClick={close}><Image src="/img/selo-creme.svg" alt="Itá Sketchbook" width={56} height={56} /></Link>
+        <Link href="/" className="brand" aria-label="Itá Sketchbook" onClick={close}><Image src="/img/selo-creme.svg" alt="Itá Sketchbook" width={56} height={56} /><span className="bname">Itá Sketchbook</span></Link>
         <button className="burger" aria-expanded={open} aria-label="Abrir menu" onClick={() => setOpen((o) => !o)}><i /><i /><i /></button>
       </div>
       <aside className={`sidemenu ${side ? "side" : "mobonly"}${open ? " open" : ""}`} aria-label="Menu">
