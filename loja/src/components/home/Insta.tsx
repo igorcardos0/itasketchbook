@@ -3,11 +3,11 @@ import { getPosts } from "@/lib/instagram";
 import { STORE } from "@/lib/catalog";
 import { Reveal } from "@/components/Reveal";
 
-export async function Insta({ variant = "a" }: { variant?: "a" | "b" | "c" }) {
+export async function Insta({ variant = "a", id }: { variant?: "a" | "b" | "c"; id?: string }) {
   const { posts, live } = await getPosts();
   const url = `https://www.instagram.com/${STORE.instagram}/`;
   return (
-    <section className={`home-sec insta ${variant}`}>
+    <section id={id} className={`home-sec insta ${variant}`}>
       <div className="wrap inner">
         <Reveal className="head">
           <p className="eyebrow">No Instagram</p>

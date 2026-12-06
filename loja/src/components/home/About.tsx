@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 
-export function About({ variant = "a" }: { variant?: "a" | "b" | "c" }) {
+export function About({ variant = "a", id }: { variant?: "a" | "b" | "c"; id?: string }) {
   return (
-    <section className={`home-sec about ${variant}`}>
+    <section id={id} className={`home-sec about ${variant}`}>
       <div className="wrap inner">
         <Reveal className="txt">
           <p className="eyebrow">Sobre o ateliê</p>

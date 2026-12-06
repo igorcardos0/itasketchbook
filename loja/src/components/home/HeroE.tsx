@@ -8,7 +8,7 @@ import { HeroText } from "./HeroText";
 export function HeroE({ products }: { products: Product[] }) {
   const loop = [...products, ...products];
   return (
-    <section className="heroE">
+    <section id="inicio" className="heroE">
       <Image className="bigseal" src="/img/selo.svg" alt="" width={620} height={620} priority aria-hidden="true" />
       <div className="wrap"><HeroText center /></div>
       <div className="belt" aria-label="Nossos produtos">
