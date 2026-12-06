@@ -477,8 +477,9 @@ body:has(.sidemenu.side) .home-sec, body:has(.sidemenu.side) .heroE { }
 @media (max-width: 900px) {
   body:has(.sidemenu.side) main, body:has(.sidemenu.side) footer.foot, body:has(.sidemenu.side) .demo { margin-left: 0; }
   html:has(.sidemenu.side) { scroll-snap-type: none; }
-  .sidebar-top { display: flex; position: sticky; top: 0; z-index: 40; align-items: center; justify-content: space-between; height: 4.4rem; padding: 0 1rem; background: var(--ink); color: var(--paper); }
-  .sidebar-top .brand img { width: 3rem; height: 3rem; }
+  .sidebar-top { display: grid; grid-template-columns: 3rem 1fr 3rem; position: sticky; top: 0; z-index: 40; align-items: center; justify-items: center; height: 4.4rem; padding: 0 1rem; background: var(--ink); color: var(--paper); }
+  .sidebar-top .brand img { width: 3.5rem; height: 3.5rem; }
+  .sidebar-top .burger { justify-self: end; }
   .burger { background: none; border: 0; display: grid; gap: .3rem; padding: .6rem; cursor: pointer; }
   .burger i { display: block; width: 1.6rem; height: 2px; background: var(--paper); }
   .sidemenu.mobonly { display: flex; }
