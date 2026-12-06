@@ -30,7 +30,7 @@ export function OrderView() {
   useEffect(() => {
     if (!pix) return;
     let alive = true;
-    import("qrcode").then((Q) => Q.toDataURL(pix, { margin: 1, width: 360, color: { dark: "#1d2c6a", light: "#ffffff" } })).then((u) => alive && setQr(u));
+    import("qrcode").then((Q) => Q.toDataURL(pix, { margin: 1, width: 360, color: { dark: "#001336", light: "#ffffff" } })).then((u) => alive && setQr(u));
     return () => { alive = false; };
   }, [pix]);
 

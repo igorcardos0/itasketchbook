@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { findProduct } from "@/lib/catalog";
+import { getCatalog } from "@/lib/store";
 import { describeSelection, isValidSelection, unitPrice } from "@/lib/pricing";
 import { pixPayload } from "@/lib/pix";
 
@@ -32,10 +32,11 @@ export async function POST(req: Request) {
   const raw = Array.isArray(body.itens) ? body.itens : [];
   if (!raw.length || raw.length > 20) return NextResponse.json({ erro: "O carrinho está vazio." }, { status: 400 });
 
+  const products = (await getCatalog()).products.filter((p) => p.published);
   const itens = [];
   let total = 0;
   for (const r of raw as Record<string, unknown>[]) {
-    const p = findProduct(str(r.slug, 60));
+    const p = products.find((x) => x.slug === str(r.slug, 60));
     const sel = (r.sel ?? {}) as Record<string, string>;
     const qty = Number(r.qty);
     if (!p || !isValidSelection(p, sel) || !Number.isInteger(qty) || qty < 1 || qty > 20)

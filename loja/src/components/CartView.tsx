@@ -2,13 +2,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { removeItem, setQty, useCart } from "@/lib/cart";
-import { findProduct } from "@/lib/catalog";
+import { useProducts } from "./CatalogProvider";
 import { brl, coverOf, describeSelection, isValidSelection, unitPrice } from "@/lib/pricing";
 
 export function useCartLines() {
   const items = useCart();
+  const products = useProducts();
   const lines = items.flatMap((i) => {
-    const p = findProduct(i.slug);
+    const p = products.find((x) => x.slug === i.slug);
     if (!p || !isValidSelection(p, i.sel)) return [];
     return [{ item: i, product: p, unit: unitPrice(p, i.sel) }];
   });
@@ -21,7 +22,7 @@ export function CartView() {
   if (!lines.length)
     return (
       <div className="empty">
-        <Image src="/img/selo.png" alt="" width={112} height={112} />
+        <Image src="/img/selo.svg" alt="" width={112} height={112} />
         <h2 style={{ fontSize: "2rem" }}>Seu carrinho está vazio.</h2>
         <p className="muted" style={{ margin: ".6rem 0 1.6rem" }}>Escolha um caderno e monte do seu jeito.</p>
         <Link href="/loja" className="btn">Ver os cadernos</Link>
@@ -36,7 +37,7 @@ export function CartView() {
           return (
             <div className="line" key={item.id}>
               <div className="thumb">
-                {cover.image ? <Image src={cover.image} alt="" width={88} height={88} /> : <div style={{ background: cover.color ?? "#ccc", width: "100%", height: "100%" }} />}
+                {cover.image ? <Image src={cover.image} alt="" width={88} height={88} unoptimized={!cover.image.startsWith("/img/")} /> : <div style={{ background: cover.color ?? "#ccc", width: "100%", height: "100%" }} />}
               </div>
               <div>
                 <h3>{product.name}</h3>

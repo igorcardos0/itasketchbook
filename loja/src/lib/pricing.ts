@@ -1,4 +1,4 @@
-import { findProduct, type Product } from "./catalog";
+import type { Product } from "./catalog";
 
 export type Selection = Record<string, string>;
 
@@ -20,10 +20,6 @@ export function describeSelection(p: Product, sel: Selection) {
   return p.groups.map((g) => ({ group: g.label, value: g.choices.find((c) => c.id === sel[g.id])?.label ?? "" }));
 }
 
-export const priceOfSlug = (slug: string, sel: Selection) => {
-  const p = findProduct(slug);
-  return p && isValidSelection(p, sel) ? unitPrice(p, sel) : null;
-};
 
 /* Menor preço possível do produto ("a partir de"). */
 export const fromPrice = (p: Product) =>

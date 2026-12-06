@@ -1,9 +1,7 @@
-/* Catálogo da Itá Sketchbook.
-   ⚠ PREÇOS, TAMANHOS E CORES SÃO EXEMPLOS. Só o que está nos posts do Instagram é fato
-   (capa dura revestida, papel 200g, costura manual, elástico, cantoneiras, papel Baohong 300g em teste).
-   Enquanto não houver preço real, TODOS os valores ficam em R$ 999,99 (base 999.99 e nenhum adicional).
-   Quando o Lázaro confirmar, ajuste os valores aqui e troque PRICES_CONFIRMED para true. */
-export const PRICES_CONFIRMED = false;
+/* Tipos e catálogo inicial da Itá Sketchbook.
+   O catálogo de verdade fica guardado pelo painel (/admin): ver src/lib/store.ts.
+   O SEED abaixo só é usado na primeira vez, para a loja já nascer com produtos.
+   ⚠ Preços, tamanhos e cores do SEED são exemplos: o ateliê define os reais no painel. */
 
 export type Choice = { id: string; label: string; hint?: string; add: number; image?: string; color?: string };
 export type OptionGroup = { id: string; label: string; help?: string; choices: Choice[] };
@@ -15,8 +13,10 @@ export type Product = {
   description: string;
   base: number;
   image: string;
+  published: boolean;
   groups: OptionGroup[];
 };
+export type Catalog = { pricesConfirmed: boolean; products: Product[] };
 
 const COVERS: Choice[] = [
   { id: "floral-azul", label: "Floral azul e rosa", hint: "Tecido", add: 0, image: "/img/caderno-floral.jpg" },
@@ -30,7 +30,7 @@ const SIZES: Choice[] = [
   { id: "a5", label: "A5", hint: "14,8 × 21 cm", add: 0 },
 ];
 
-export const PRODUCTS: Product[] = [
+const SEED_PRODUCTS: Product[] = [
   {
     slug: "sketchbook-aquarela",
     name: "Sketchbook para aquarela",
@@ -40,6 +40,7 @@ export const PRODUCTS: Product[] = [
       "Feito folha por folha, com acabamento pensado para você. Capa dura revestida, papel 200g, costura manual, elástico e cantoneiras metálicas para durar uma vida. Um refúgio criativo, ou um presente feito com afeto.",
     base: 999.99,
     image: "/img/caderno-floral.jpg",
+    published: true,
     groups: [
       { id: "tamanho", label: "Tamanho", choices: SIZES },
       {
@@ -71,6 +72,7 @@ export const PRODUCTS: Product[] = [
       "Sketchbook artesanal de baixo custo, costurado à mão com materiais sustentáveis. Tecido florido na capa e fita de cetim como marcador de página.",
     base: 999.99,
     image: "/img/costura-rosa.jpg",
+    published: true,
     groups: [
       { id: "tamanho", label: "Tamanho", choices: SIZES },
       { id: "capa", label: "Tecido da capa", choices: COVERS.slice(0, 2) },
@@ -78,7 +80,7 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const findProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
+export const SEED_CATALOG: Catalog = { pricesConfirmed: false, products: SEED_PRODUCTS };
 
 export const STORE = {
   name: "Itá Sketchbook",

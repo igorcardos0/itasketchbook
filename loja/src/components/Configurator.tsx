@@ -28,7 +28,7 @@ export function Configurator({ product: p }: { product: Product }) {
         <div className="gallery">
           <div className="main">
             {cover.image ? (
-              <Image src={cover.image} alt={`${p.name}, capa escolhida`} width={560} height={560} priority />
+              <Image src={cover.image} alt={`${p.name}, capa escolhida`} width={560} height={560} priority unoptimized={!cover.image.startsWith("/img/")} />
             ) : (
               <div className="swatch" style={{ background: cover.color ?? "#ccc" }} role="img" aria-label="Cor da capa escolhida" />
             )}

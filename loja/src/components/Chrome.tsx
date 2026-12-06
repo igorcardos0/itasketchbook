@@ -9,7 +9,7 @@ export function SiteHeader() {
     <header className="top">
       <div className="wrap bar">
         <Link href="/" className="brand">
-          <Image src="/img/selo.png" alt="" width={40} height={40} />
+          <Image src="/img/selo.svg" alt="" width={40} height={40} />
           Itá Sketchbook
         </Link>
         <nav className="main">
@@ -29,7 +29,7 @@ export function SiteFooter() {
   return (
     <footer className="foot">
       <div className="wrap">
-        <Image src="/img/selo.png" alt="Itá Sketchbook" width={72} height={72} />
+        <Image src="/img/selo.svg" alt="Itá Sketchbook" width={72} height={72} />
         <p className="serif" style={{ fontSize: "1.3rem", opacity: 1 }}>Feito à mão, ponto a ponto.</p>
         <p>Por Lázaro Cardoso &amp; Monalisa Lima · Salto, SP</p>
         <p><a href="https://www.instagram.com/itasketchbook/" target="_blank" rel="noreferrer">@itasketchbook</a></p>

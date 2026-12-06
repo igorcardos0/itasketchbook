@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductGrid } from "@/components/ProductGrid";
+import { getCatalog } from "@/lib/store";
 
-export default function Home() {
+export default async function Home() {
+  const products = (await getCatalog()).products.filter((p) => p.published);
   return (
     <>
       <section className="wrap hero">
@@ -19,7 +21,7 @@ export default function Home() {
           <figure className="photo p1"><Image src="/img/caderno-floral.jpg" alt="" width={200} height={267} /></figure>
           <figure className="photo p2"><Image src="/img/costura-rosa.jpg" alt="" width={200} height={267} /></figure>
           <figure className="photo p3"><Image src="/img/teste-aquarela.jpg" alt="" width={200} height={267} /></figure>
-          <Image className="seal" src="/img/selo.png" alt="" width={248} height={248} priority />
+          <Image className="seal" src="/img/selo.svg" alt="" width={248} height={248} priority />
         </div>
       </section>
 
@@ -38,7 +40,7 @@ export default function Home() {
         <p className="eyebrow">Os cadernos</p>
         <h2>Monte o seu refúgio criativo.</h2>
         <p className="sub">Você escolhe o tamanho, o papel e a capa. O ateliê faz o seu caderno folha por folha.</p>
-        <ProductGrid />
+        <ProductGrid products={products} />
       </section>
 
       <section id="processo" className="block process">

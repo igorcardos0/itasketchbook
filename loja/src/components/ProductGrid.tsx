@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PRODUCTS } from "@/lib/catalog";
+import type { Product } from "@/lib/catalog";
 import { brl, fromPrice } from "@/lib/pricing";
 
-export function ProductGrid() {
+export function ProductGrid({ products }: { products: Product[] }) {
   return (
     <div className="grid3">
-      {PRODUCTS.map((p) => (
+      {products.map((p) => (
         <Link key={p.slug} href={`/loja/${p.slug}`} className="pcard">
-          <div className="ph"><Image src={p.image} alt="" width={420} height={315} /></div>
+          <div className="ph"><Image src={p.image} alt="" width={420} height={315} unoptimized={!p.image.startsWith("/img/")} /></div>
           <div className="body">
             <span className="tag">{p.tag}</span>
             <h3>{p.name}</h3>
@@ -18,7 +18,7 @@ export function ProductGrid() {
         </Link>
       ))}
       <Link href="/encomenda" className="pcard">
-        <div className="ph seal"><Image src="/img/selo.png" alt="" width={260} height={260} /></div>
+        <div className="ph seal"><Image src="/img/selo.svg" alt="" width={260} height={260} /></div>
         <div className="body">
           <span className="tag">Sob medida</span>
           <h3>Encomenda especial</h3>
