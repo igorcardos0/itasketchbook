@@ -5,10 +5,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Product } from "@/lib/catalog";
 import { addItem } from "@/lib/cart";
-import { brl, coverOf, defaultSelection, unitPrice } from "@/lib/pricing";
+import { useProducts } from "./CatalogProvider";
+import { Steps } from "./Steps";
+import { brl, coverOf, defaultSelection, fromPrice, unitPrice } from "@/lib/pricing";
 
 export function Configurator({ product: p }: { product: Product }) {
   const router = useRouter();
+  const all = useProducts();
+  const related = [...all.filter((x) => x.slug !== p.slug && (x.category ?? "Cadernos") === (p.category ?? "Cadernos")), ...all.filter((x) => x.slug !== p.slug && (x.category ?? "Cadernos") !== (p.category ?? "Cadernos"))].slice(0, 3);
   const [sel, setSel] = useState(() => defaultSelection(p));
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
@@ -23,15 +27,13 @@ export function Configurator({ product: p }: { product: Product }) {
 
   return (
     <div className="wrap">
-      <p className="crumbs"><Link href="/loja">Cadernos</Link> / {p.name}</p>
+      <Steps at={2} />
+      <p className="crumbs"><Link href="/loja">Catálogo</Link> / <Link href={`/loja?cat=${p.category ?? "Cadernos"}`}>{p.category ?? "Cadernos"}</Link> / {p.name}</p>
       <div className="pdp">
         <div className="gallery">
           <div className="main">
-            {cover.image ? (
-              <Image src={cover.image} alt={`${p.name}, capa escolhida`} width={560} height={560} priority unoptimized={!cover.image.startsWith("/img/")} />
-            ) : (
-              <div className="swatch" style={{ background: cover.color ?? "#ccc" }} role="img" aria-label="Cor da capa escolhida" />
-            )}
+            <Image src={cover.image ?? p.image} alt={`${p.name}${cover.image ? ", capa escolhida" : ""}`} width={560} height={560} priority unoptimized={!(cover.image ?? p.image).startsWith("/img/")} />
+            {!cover.image && cover.color && <span className="capachip"><i style={{ background: cover.color }} />Capa escolhida</span>}
           </div>
         </div>
 
@@ -86,15 +88,30 @@ export function Configurator({ product: p }: { product: Product }) {
 
           {added && (
             <div className="added" role="status">
-              <span>✓ Caderno adicionado ao carrinho.</span>
+              <span>✓ Adicionado ao carrinho.</span>
               <span style={{ display: "flex", gap: ".6rem", flexWrap: "wrap" }}>
-                <Link href="/loja" className="btn ghost sm">Continuar vendo</Link>
-                <button type="button" className="btn green sm" onClick={() => router.push("/carrinho")}>Ver carrinho →</button>
+                <Link href="/loja" className="btn ghost sm">Continuar no catálogo</Link>
+                <button type="button" className="btn sm" onClick={() => router.push("/carrinho")}>Ir para o carrinho →</button>
               </span>
             </div>
           )}
         </div>
       </div>
+
+      {related.length > 0 && (
+        <section className="related" aria-label="Veja também">
+          <h2>Veja também</h2>
+          <div className="rel">
+            {related.map((r) => (
+              <Link key={r.slug} href={`/loja/${r.slug}`} className="rc">
+                <Image src={r.image} alt="" width={200} height={200} unoptimized={!r.image.startsWith("/img/")} />
+                <span className="n">{r.name}</span>
+                <span className="p">A partir de {brl(fromPrice(r))}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

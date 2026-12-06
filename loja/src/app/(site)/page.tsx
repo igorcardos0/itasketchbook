@@ -1,16 +1,18 @@
-import { HeroC } from "@/components/home/HeroC";
+import { HeroE } from "@/components/home/HeroE";
 import { Insta } from "@/components/home/Insta";
 import { About } from "@/components/home/About";
+import { DotNav } from "@/components/DotNav";
 import { getCatalog } from "@/lib/store";
 
-/* Versão 1 (escolhida): título centralizado e os produtos em leque. */
+/* Página inicial: vitrine animada, Instagram e sobre o ateliê. */
 export default async function Home() {
   const products = (await getCatalog()).products.filter((p) => p.published);
   return (
     <>
-      <HeroC products={products} />
-      <Insta variant="c" id="instagram" />
-      <About variant="c" id="sobre" />
+      <HeroE products={products} />
+      <Insta variant="a" id="instagram" />
+      <About variant="b" id="sobre" />
+      <DotNav />
     </>
   );
 }

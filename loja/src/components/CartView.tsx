@@ -25,7 +25,7 @@ export function CartView() {
         <Image src="/img/selo.svg" alt="" width={112} height={112} />
         <h2 style={{ fontSize: "2rem" }}>Seu carrinho está vazio.</h2>
         <p className="muted" style={{ margin: ".6rem 0 1.6rem" }}>Escolha um caderno e monte do seu jeito.</p>
-        <Link href="/loja" className="btn">Ver os cadernos</Link>
+        <Link href="/loja" className="btn">Ver o catálogo</Link>
       </div>
     );
 
@@ -64,7 +64,7 @@ export function CartView() {
         <div className="row"><span>Entrega</span><span>no próximo passo</span></div>
         <div className="row tot"><span>Total</span><span>{brl(total)}</span></div>
         <p className="small">Cada caderno é feito depois do pedido. O prazo é combinado com o ateliê.</p>
-        <Link href="/checkout" className="btn block" style={{ marginTop: "1.2rem" }}>Finalizar pedido</Link>
+        <Link href="/checkout" className="btn block" style={{ marginTop: "1.2rem" }}>Ir para entrega e Pix →</Link>
         <Link href="/loja" className="btn ghost block sm" style={{ marginTop: ".7rem" }}>Continuar comprando</Link>
       </aside>
     </div>

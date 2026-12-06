@@ -15,12 +15,12 @@ export function CheckoutForm() {
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  if (!lines.length)
+  if (!lines.length && !enviando)
     return (
       <div className="empty">
         <h2 style={{ fontSize: "2rem" }}>Nada para finalizar ainda.</h2>
         <p className="muted" style={{ margin: ".6rem 0 1.6rem" }}>Seu carrinho está vazio.</p>
-        <Link href="/loja" className="btn">Ver os cadernos</Link>
+        <Link href="/loja" className="btn">Ver o catálogo</Link>
       </div>
     );
 

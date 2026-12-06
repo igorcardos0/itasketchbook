@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { waLink } from "@/lib/catalog";
 import { brl } from "@/lib/pricing";
+import { Steps } from "./Steps";
 import { LAST_ORDER_KEY } from "./CheckoutForm";
 
 type Order = {
@@ -39,7 +40,7 @@ export function OrderView() {
       <div className="empty">
         <h2 style={{ fontSize: "2rem" }}>Não encontramos um pedido recente.</h2>
         <p className="muted" style={{ margin: ".6rem 0 1.6rem" }}>Se você acabou de pedir, chame o ateliê pelo WhatsApp.</p>
-        <Link href="/loja" className="btn">Ver os cadernos</Link>
+        <Link href="/loja" className="btn">Ver o catálogo</Link>
       </div>
     );
 
@@ -49,6 +50,7 @@ export function OrderView() {
 
   return (
     <div className="narrow page">
+      <Steps at={5} />
       <div className="ok">
         <p className="eyebrow">Pedido recebido</p>
         <h1 style={{ marginTop: ".6rem" }}>Obrigado, {pedido.cliente.nome.split(" ")[0]}!</h1>
@@ -78,7 +80,7 @@ export function OrderView() {
 
       <div className="cta" style={{ justifyContent: "center", marginTop: "2rem" }}>
         <a className="btn green" href={waLink(msg)} target="_blank" rel="noreferrer">Avisar no WhatsApp</a>
-        <Link className="btn ghost" href="/loja">Voltar à loja</Link>
+        <Link className="btn ghost" href="/loja">Voltar ao catálogo</Link>
       </div>
     </div>
   );

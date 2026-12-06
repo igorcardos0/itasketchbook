@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { waLink } from "@/lib/catalog";
 
@@ -58,6 +59,7 @@ export function CustomOrderForm() {
       <button className="btn" type="submit">Enviar pedido de orçamento</button>
       <p className="muted" style={{ fontSize: ".92rem" }}>O pedido abre uma conversa no WhatsApp do ateliê, já preenchida. Nada é cobrado agora: o ateliê responde com valor e prazo.</p>
       {sent && <p className="added">Se a conversa não abriu, <a href={sent} target="_blank" rel="noreferrer">toque aqui</a>.</p>}
+      <p className="muted" style={{ fontSize: ".95rem" }}>Prefere algo pronto? <Link href="/loja"><b>Ver o catálogo →</b></Link></p>
     </form>
   );
 }
