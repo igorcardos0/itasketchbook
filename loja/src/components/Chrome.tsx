@@ -1,0 +1,39 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useCart } from "@/lib/cart";
+
+export function SiteHeader() {
+  const count = useCart().reduce((n, i) => n + i.qty, 0);
+  return (
+    <header className="top">
+      <div className="wrap bar">
+        <Link href="/" className="brand">
+          <Image src="/img/selo.png" alt="" width={40} height={40} />
+          Itá Sketchbook
+        </Link>
+        <nav className="main">
+          <Link href="/loja">Cadernos</Link>
+          <Link href="/#processo">Processo</Link>
+          <Link href="/encomenda">Encomenda sob medida</Link>
+        </nav>
+        <Link href="/carrinho" className="cartlink" aria-label={`Carrinho, ${count} itens`}>
+          Carrinho {count > 0 && <b>{count}</b>}
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="foot">
+      <div className="wrap">
+        <Image src="/img/selo.png" alt="Itá Sketchbook" width={72} height={72} />
+        <p className="serif" style={{ fontSize: "1.3rem", opacity: 1 }}>Feito à mão, ponto a ponto.</p>
+        <p>Por Lázaro Cardoso &amp; Monalisa Lima · Salto, SP</p>
+        <p><a href="https://www.instagram.com/itasketchbook/" target="_blank" rel="noreferrer">@itasketchbook</a></p>
+      </div>
+    </footer>
+  );
+}
